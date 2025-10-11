@@ -96,10 +96,7 @@ export default function Login() {
               {loading ? "Signing in..." : "Login"}
             </button>
           </form>
-          <div className="login-or">or</div>
-          <button onClick={handleGoogleLogin} className="login-btn google-btn" disabled={loading}>
-            {loading ? "Please wait..." : "Sign in with Google"}
-          </button>
+         
           <p className="login-desc">
             New user? <Link to="/signup">Sign Up</Link>
           </p>

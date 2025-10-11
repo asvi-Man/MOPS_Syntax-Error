@@ -47,10 +47,6 @@ export default function Signup() {
   return (
     <div className="signup-root">
       <div className="signup-left">
-        <div className="signup-logo-container">
-          <span className="mops-title">MOPS</span>
-          <span className="mops-subtitle">MEDICAL ONCHAIN PATIENT SYSTEM</span>
-        </div>
       </div>
       <div className="signup-right">
         <div className="signup-form-container">

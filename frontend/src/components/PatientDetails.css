@@ -1,0 +1,53 @@
+.patient-details-container {
+  background-color: #f5fcfb;
+  border-radius: 8px;
+  padding: 30px 40px;
+  width: 85%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Poppins', sans-serif;
+  margin: auto auto;
+  color: #004d4d;
+}
+
+.patient-details-container h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.patient-details-container form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 40px;
+}
+
+.patient-details-container input {
+  border: 1px solid #cce5e5;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.patient-details-container input:focus {
+  border-color: #4ecac0;
+  box-shadow: 0 0 6px rgba(78, 202, 192, 0.4);
+}
+
+.patient-details-container button {
+  grid-column: span 2;
+  padding: 12px 30px;
+  font-size: 16px;
+  background-color: #4ecac0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 20px;
+}
+
+.patient-details-container button:hover {
+  background-color: #3db3aa;
+}
