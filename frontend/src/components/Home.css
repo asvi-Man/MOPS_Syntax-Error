@@ -1,0 +1,198 @@
+/* Reset and variables */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --dark-teal: #0e555c;
+  --light-teal: #41c6bc;
+  --nav-bg: #e0f7f5;
+}
+
+/* Home container */
+.home-container {
+  background-color: white;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--nav-bg);
+  padding: 10px 70px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #c9eae7;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  height: 60px;
+  width: auto;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-main {
+  font-size: 1.8rem;
+  color: var(--dark-teal);
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 0.9rem;
+  color: #2a6f73;
+  font-weight: 500;
+}
+
+/* Buttons in navbar */
+.navbar-right {
+  display: flex;
+  gap: 18px;
+}
+
+.navbar-right button {
+  padding: 10px 28px;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.signup-btn {
+  background: transparent;
+  border: 2px solid var(--dark-teal);
+  color: var(--dark-teal);
+}
+
+.signup-btn:hover {
+  background: var(--dark-teal);
+  color: white;
+}
+
+.login-btn {
+  background: var(--dark-teal);
+  border: 2px solid var(--dark-teal);
+  color: white;
+}
+
+.login-btn:hover {
+  background: #094147;
+}
+
+/* Intro Section */
+.intro-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 120px 100px 0 100px;
+  height: 100vh;
+}
+
+.intro-left {
+  max-width: 50%;
+}
+
+.intro-left h1 {
+  font-size: 4rem;
+  color: var(--dark-teal);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.intro-left p {
+  font-size: 1.5rem;
+  color: #155a5f;
+  margin-bottom: 35px;
+}
+
+.intro-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.get-started-btn,
+.learn-more-btn {
+  padding: 14px 36px;
+  border-radius: 50px;
+  border: 2px solid var(--dark-teal);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.get-started-btn {
+  background: var(--dark-teal);
+  color: white;
+}
+
+.get-started-btn:hover {
+  background: #094147;
+}
+
+.learn-more-btn {
+  background: transparent;
+  color: var(--dark-teal);
+}
+
+.learn-more-btn:hover {
+  background: var(--dark-teal);
+  color: white;
+}
+
+/* Right Image */
+.intro-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-img {
+  width: 500px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .intro-section {
+    flex-direction: column-reverse;
+    padding: 140px 40px;
+    text-align: center;
+  }
+
+  .intro-left {
+    max-width: 100%;
+  }
+
+  .intro-right img {
+    width: 80%;
+    margin-bottom: 30px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    padding: 15px 20px;
+    gap: 8px;
+  }
+}
