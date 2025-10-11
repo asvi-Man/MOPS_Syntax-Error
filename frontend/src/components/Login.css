@@ -74,7 +74,7 @@
   border-color: #106d75;
 }
 
-.login-btn {
+.login-btn-1 {
   width: 100%;
   background: #106d75;
   color: #fff;
@@ -87,7 +87,7 @@
   cursor: pointer;
   transition: background 0.2s;
 }
-.login-btn:disabled {
+.login-btn-1:disabled {
   background: #93c2c4;
   cursor: not-allowed;
 }

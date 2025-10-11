@@ -9,8 +9,8 @@ const DashboardPatient = () => {
       {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-header">
-          <img src={MOPSLogo} alt="MOPS Logo" className="logo" />
-          <h2 className="logo-text">
+          <img src={MOPSLogo} alt="MOPS Logo" className="logo-1" />
+          <h2 className="logo-text-1">
             MOPS <span>Medical Onchain Patient System</span>
           </h2>
         </div>

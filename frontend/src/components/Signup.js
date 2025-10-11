@@ -1,8 +1,9 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from "../firebase";
 import { useNavigate, Link } from "react-router-dom";
 import { doc, setDoc } from "firebase/firestore";
+import "./Signup.css";
 
 export default function Signup() {
   const [email, setEmail] = useState("");
@@ -23,69 +24,72 @@ export default function Signup() {
 
     setLoading(true);
     try {
-      // Create user in Firebase Auth
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      // Create new user
+      const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
       const user = userCredential.user;
 
-      // Create Firestore doc for user
+      // Create Firestore document for new user
       await setDoc(doc(db, "users", user.uid), {
         email: user.email,
-        role: null, // to be selected later
-        createdAt: new Date(),
+        role: null,
+        createdAt: new Date().toISOString(),
       });
 
+      // Navigate to role selection after successful signup
       navigate("/select-role");
     } catch (err) {
-      setError("Failed to create account: " + err.message);
+      setError(err.message || "Failed to create account");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "50px auto", textAlign: "center" }}>
-      <h2>Sign Up</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <form onSubmit={handleSignup} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Confirm Password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          required
-        />
-        <button
-          type="submit"
-          disabled={loading}
-          style={{
-            padding: "10px",
-            backgroundColor: "#0e555c",
-            color: "white",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
-        >
-          {loading ? "Creating account..." : "Sign Up"}
-        </button>
-      </form>
-      <p style={{ marginTop: "10px" }}>
-        Already have an account? <Link to="/login">Log In</Link>
-      </p>
+    <div className="signup-root">
+      <div className="signup-left">
+        <div className="signup-logo-container">
+          <span className="mops-title">MOPS</span>
+          <span className="mops-subtitle">MEDICAL ONCHAIN PATIENT SYSTEM</span>
+        </div>
+      </div>
+      <div className="signup-right">
+        <div className="signup-form-container">
+          <h2 className="signup-heading">Sign Up</h2>
+          {error && <p className="signup-error">{error}</p>}
+          <form onSubmit={handleSignup} className="signup-form">
+            <input
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="signup-input"
+              required
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="signup-input"
+              required
+            />
+            <input
+              type="password"
+              placeholder="Confirm Password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              className="signup-input"
+              required
+            />
+            <button type="submit" className="signup-btn-1" disabled={loading}>
+              {loading ? "Creating account..." : "Sign Up"}
+            </button>
+          </form>
+          <p className="signup-desc">
+            Already have an account? <Link to="/login">Log In</Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

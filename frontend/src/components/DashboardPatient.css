@@ -21,19 +21,19 @@
   margin-bottom: 40px;
 }
 
-.logo {
+.logo-1 {
   width: 40px;
   height: 40px;
 }
 
-.logo-text {
+.logo-text-1 {
   color: #004d4d;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.2;
 }
 
-.logo-text span {
+.logo-text-1 span {
   display: block;
   font-size: 11px;
   color: #407f7f;
