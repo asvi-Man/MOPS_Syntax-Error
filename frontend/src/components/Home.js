@@ -33,7 +33,7 @@ export default function Home() {
       <section className="intro-section">
         <div className="intro-left">
           <h1>
-            YOUR REPORTS<br />ON YOUR FINGERPRINTS.
+            YOUR REPORTS<br />ON YOUR FINGERTIPS.
           </h1>
           <p>Decentralized Medical Records on the Blockchain</p>
           <div className="intro-buttons">
